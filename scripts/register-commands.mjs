@@ -31,16 +31,10 @@ const commands = [
   },
   {
     name: "del-rec",
-    description: "Remove a novel from lagierr.me/recs",
+    description: "Choose a novel to remove from lagierr.me/recs",
     integration_types: [0, 1],
     contexts: [0, 1, 2],
-    options: [{
-      name: "title",
-      description: "Select novel to delete",
-      type: 3,
-      required: true,
-      autocomplete: true
-    }]
+    options: []
   },
   {
     name: "add-service",
@@ -55,6 +49,13 @@ const commands = [
       { name: "access", description: "Access label, such as PUBLIC or INVITE", type: 3, required: false },
       { name: "tags", description: "Comma-separated tags", type: 3, required: false }
     ]
+  },
+  {
+    name: "del-host",
+    description: "Choose a hosted service to remove from /host",
+    integration_types: [0, 1],
+    contexts: [0, 1, 2],
+    options: []
   }
 ];
 
@@ -80,3 +81,4 @@ if (missingCommands.length > 0) {
 
 console.log(`Registered ${registeredCommands.length} global Discord commands: ${[...registeredNames].join(", ")}.`);
 console.log(`User-install URL: https://discord.com/oauth2/authorize?client_id=${appId}&scope=applications.commands&integration_type=1`);
+console.log(`Server-install URL (required for commands in the bot's DMs): https://discord.com/oauth2/authorize?client_id=${appId}&scope=bot%20applications.commands&permissions=0`);

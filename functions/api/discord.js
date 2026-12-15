@@ -45,13 +45,15 @@ export async function onRequestPost({ request, env }) {
 
     return json({ type: 8, data: { choices } });
   }
-  if (interaction.type !== 2) return new Response("Unhandled interaction", { status: 400 });
+  if (interaction.type !== 2 && interaction.type !== 3) return new Response("Unhandled interaction", { status: 400 });
   if (!env.RECS_KV) return json({ type: 4, data: { content: "RECS_KV is not configured.", flags: 64 } });
 
   const userId = interaction.member?.user?.id || interaction.user?.id;
   if (env.ALLOWED_DISCORD_ID && userId !== env.ALLOWED_DISCORD_ID) {
-    return json({ type: 4, data: { content: "Only the site owner can change recommendations.", flags: 64 } });
+    return json({ type: 4, data: { content: "Only the site owner can manage recommendations and hosts.", flags: 64 } });
   }
+
+  if (interaction.type === 3) return handleDeleteMenuInteraction(interaction, env);
 
   const options = Object.fromEntries((interaction.data.options || []).map((option) => [option.name, option.value]));
   const commandName = interaction.data.name;
@@ -90,6 +92,22 @@ export async function onRequestPost({ request, env }) {
     return json({ type: 4, data: { content: `Added ${service.name} to lagierr.me/host.`, flags: 64 } });
   }
 
+  if (commandName === "del-host") {
+    let services;
+    try {
+      const raw = await env.RECS_KV.get("services");
+      services = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(services)) throw new Error("Stored services value must be an array");
+    } catch {
+      return json({ type: 4, data: { content: "The services store is invalid or unavailable.", flags: 64 } });
+    }
+
+    return json({
+      type: 4,
+      data: { ...await deleteMenuMessage("host", services, 0), flags: 64 }
+    });
+  }
+
   let novels;
   try {
     const raw = await env.RECS_KV.get("novels");
@@ -117,16 +135,115 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (commandName === "del-rec") {
-    const query = String(options.title).trim().toLowerCase();
-    const remaining = novels.filter((novel) => !String(novel.title).toLowerCase().includes(query));
-    if (remaining.length === novels.length) {
-      return json({ type: 4, data: { content: `No recommendation matched "${options.title}".`, flags: 64 } });
-    }
-    await env.RECS_KV.put("novels", JSON.stringify(remaining));
-    return json({ type: 4, data: { content: `Removed matching recommendation from lagierr.me/recs.`, flags: 64 } });
+    return json({
+      type: 4,
+      data: { ...await deleteMenuMessage("novel", novels, 0), flags: 64 }
+    });
   }
 
   return json({ type: 4, data: { content: "Unknown command.", flags: 64 } });
+}
+
+async function handleDeleteMenuInteraction(interaction, env) {
+  const match = /^delete:(novel|host):(select|page):(\d+)$/.exec(interaction.data.custom_id || "");
+  if (!match) {
+    return json({ type: 7, data: { content: "This delete menu is no longer available.", components: [] } });
+  }
+
+  const [, type, action, requestedPage] = match;
+  const key = type === "novel" ? "novels" : "services";
+  let records;
+  try {
+    const raw = await env.RECS_KV.get(key);
+    records = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(records)) throw new Error(`Stored ${key} value must be an array`);
+  } catch {
+    return json({
+      type: 7,
+      data: { content: `The ${type === "novel" ? "recommendations" : "services"} store is invalid or unavailable.`, components: [] }
+    });
+  }
+
+  const page = Number(requestedPage || 0);
+  if (action === "page") {
+    return json({ type: 7, data: await deleteMenuMessage(type, records, page) });
+  }
+
+  const [index, fingerprint] = String(interaction.data.values?.[0] || "").split(":");
+  const selectedIndex = Number(index);
+  if (!Number.isInteger(selectedIndex) || selectedIndex < page * 25 || selectedIndex >= Math.min((page + 1) * 25, records.length)) {
+    return json({ type: 7, data: await deleteMenuMessage(type, records, 0, "That item is no longer available. Please choose again.") });
+  }
+  if (fingerprint !== await recordFingerprint(records[selectedIndex])) {
+    return json({ type: 7, data: await deleteMenuMessage(type, records, 0, "The list changed. Please choose the item again.") });
+  }
+
+  const [removed] = records.splice(selectedIndex, 1);
+  await env.RECS_KV.put(key, JSON.stringify(records));
+  const label = type === "novel" ? removed.title : removed.name;
+  const itemName = String(label || (type === "novel" ? "recommendation" : "host")).slice(0, 100);
+  return json({ type: 7, data: await deleteMenuMessage(type, records, Math.min(page, Math.max(0, Math.ceil(records.length / 25) - 1)), `Removed ${itemName}.`) });
+}
+
+async function deleteMenuMessage(type, records, page, notice = "") {
+  const isNovel = type === "novel";
+  const noun = isNovel ? "recommendation" : "host";
+  const pageCount = Math.ceil(records.length / 25);
+  if (!records.length) {
+    return { content: notice || `There are no ${isNovel ? "recommendations" : "hosts"} to delete.`, components: [] };
+  }
+
+  const currentPage = Math.max(0, Math.min(page, pageCount - 1));
+  const start = currentPage * 25;
+  const options = await Promise.all(records.slice(start, start + 25).map(async (record, offset) => {
+    const label = String((isNovel ? record.title : record.name || record.subdomain || record.url) || "Unnamed");
+    return {
+      label: label.slice(0, 100) || `Unnamed ${noun}`,
+      value: `${start + offset}:${await recordFingerprint(record)}`
+    };
+  }));
+  const components = [{
+    type: 1,
+    components: [{
+      type: 3,
+      custom_id: `delete:${type}:select:${currentPage}`,
+      placeholder: `Choose a ${noun} to delete`,
+      min_values: 1,
+      max_values: 1,
+      options
+    }]
+  }];
+
+  if (pageCount > 1) {
+    components.push({
+      type: 1,
+      components: [
+        {
+          type: 2,
+          custom_id: `delete:${type}:page:${currentPage - 1}`,
+          label: "Previous",
+          style: 2,
+          disabled: currentPage === 0
+        },
+        {
+          type: 2,
+          custom_id: `delete:${type}:page:${currentPage + 1}`,
+          label: "Next",
+          style: 2,
+          disabled: currentPage === pageCount - 1
+        }
+      ]
+    });
+  }
+
+  const heading = `Select a ${noun} to delete (${start + 1}-${start + options.length} of ${records.length}).`;
+  return { content: notice ? `${notice}\n${heading}` : heading, components };
+}
+
+async function recordFingerprint(record) {
+  const bytes = new TextEncoder().encode(JSON.stringify(record));
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  return Array.from(digest.slice(0, 8), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
 function json(value) {
