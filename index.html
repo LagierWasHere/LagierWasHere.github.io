@@ -30,21 +30,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0b0d16;
-      --cream-card: #ece8df;
-      --cream-hover: #fffaf0;
-      --text-cream: #f0ecdf;
-      --gold: #d7bc7b;
-      --violet: #aaa1df;
-      --cyan: #92d8d8;
+      --bg-dark: #0a0c18;
+      --cream-card: #fff8f0;
+      --cream-hover: #ffffff;
+      --text-cream: #f8f2ff;
+      --gold: #ffd166;
+      --violet: #c4a2ff;
+      --cyan: #7ceeff;
+      --pink: #ff8fc8;
+      --coral: #ff9a83;
+      --lime: #a7f3a0;
     }
 
     body {
       position: relative;
       isolation: isolate;
       background:
-        radial-gradient(ellipse at 12% 18%, rgba(80, 83, 144, 0.2), transparent 36rem),
-        radial-gradient(ellipse at 86% 82%, rgba(56, 114, 132, 0.14), transparent 34rem),
+        radial-gradient(ellipse at 12% 18%, rgba(126, 91, 214, 0.28), transparent 36rem),
+        radial-gradient(ellipse at 86% 82%, rgba(42, 184, 203, 0.2), transparent 34rem),
+        radial-gradient(ellipse at 70% 8%, rgba(255, 111, 171, 0.12), transparent 30rem),
         var(--bg-dark);
       color: var(--text-cream);
       font-family: 'Manrope', sans-serif;
@@ -58,18 +62,24 @@
 
     .app-frame {
       isolation: isolate;
-      border: 1px solid rgba(215, 188, 123, 0.3);
+      border: 1px solid transparent;
       border-radius: 28px;
-      background: linear-gradient(155deg, rgba(24, 27, 43, 0.96), rgba(11, 13, 22, 0.98) 54%, rgba(15, 23, 33, 0.98));
-      box-shadow: 0 30px 90px -24px rgba(0, 0, 0, 0.9), 0 0 50px rgba(87, 100, 158, 0.12);
+      background:
+        linear-gradient(155deg, rgba(24, 27, 43, 0.96), rgba(11, 13, 22, 0.98) 54%, rgba(15, 23, 33, 0.98)) padding-box,
+        linear-gradient(135deg, var(--gold), var(--pink) 34%, var(--violet) 68%, var(--cyan)) border-box;
+      box-shadow: 0 30px 90px -24px rgba(0, 0, 0, 0.9), 0 0 42px rgba(196, 162, 255, 0.16), 0 0 56px rgba(124, 238, 255, 0.08);
+    }
+
+    .app-frame > header {
+      border-image: linear-gradient(90deg, transparent, var(--gold), var(--pink), var(--violet), var(--cyan), transparent) 1;
     }
 
     .nav-dot {
       width: 10px;
       height: 10px;
       border-radius: 9999px;
-      border: 1.5px solid rgba(215, 188, 123, 0.8);
-      background-color: rgba(215, 188, 123, 0.08);
+      border: 1.5px solid rgba(255, 209, 102, 0.85);
+      background-color: rgba(255, 209, 102, 0.1);
       transition:
         width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
         height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
@@ -96,10 +106,10 @@
       height: 22px;
       padding: 0 8px;
       border-color: transparent;
-      background: linear-gradient(110deg, var(--gold), #f1dfaa 55%, var(--cyan));
+      background: linear-gradient(110deg, var(--gold), var(--pink) 48%, var(--violet) 76%, var(--cyan));
       color: #10131d;
       transform: scale(1);
-      box-shadow: 0 0 0 2px #11131d, 0 0 0 3px rgba(215, 188, 123, 0.72), 0 0 20px rgba(215, 188, 123, 0.18);
+      box-shadow: 0 0 0 2px #11131d, 0 0 0 3px rgba(196, 162, 255, 0.8), 0 0 20px rgba(255, 143, 200, 0.25);
     }
 
     .dot-label {
@@ -130,8 +140,10 @@
     }
 
     .cream-card {
-      border: 1px solid rgba(215, 188, 123, 0.3);
-      background: linear-gradient(140deg, rgba(236, 232, 223, 0.99), rgba(226, 225, 220, 0.98));
+      border: 1px solid transparent;
+      background:
+        linear-gradient(140deg, var(--cream-card), rgba(239, 239, 255, 0.98)) padding-box,
+        linear-gradient(115deg, var(--gold), var(--pink), var(--violet), var(--cyan)) border-box;
       color: #141416;
       border-radius: 18px;
       transition:
@@ -141,10 +153,15 @@
         box-shadow 0.35s ease;
     }
 
+    .cream-card .font-mono-custom {
+      color: #55576a;
+    }
+
     .cream-card:hover {
-      border-color: rgba(215, 188, 123, 0.7);
-      background: linear-gradient(140deg, var(--cream-hover), #f0eee7);
-      box-shadow: 0 12px 30px -18px rgba(215, 188, 123, 0.55);
+      background:
+        linear-gradient(140deg, var(--cream-hover), #fff5fb) padding-box,
+        linear-gradient(115deg, var(--cyan), var(--violet), var(--pink), var(--gold)) border-box;
+      box-shadow: 0 12px 30px -18px rgba(255, 143, 200, 0.72), 0 0 18px rgba(124, 238, 255, 0.12);
       transform: translate3d(0, -3px, 0);
     }
 
@@ -199,8 +216,15 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: linear-gradient(var(--gold), var(--violet));
+      background: linear-gradient(var(--gold), var(--pink), var(--violet), var(--cyan));
       border-radius: 10px;
+    }
+
+    hr {
+      height: 1px;
+      border: 0;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--pink), var(--violet), var(--cyan), transparent);
+      opacity: 0.75;
     }
 
     body::before {
@@ -211,10 +235,11 @@
       pointer-events: none;
       opacity: 0.32;
       background-image:
-        radial-gradient(circle, rgba(240, 236, 223, 0.9) 0 1px, transparent 1.5px),
-        radial-gradient(circle, rgba(146, 216, 216, 0.8) 0 1px, transparent 1.5px);
-      background-size: 113px 127px, 181px 167px;
-      background-position: 0 0, 53px 71px;
+        radial-gradient(circle, rgba(255, 209, 102, 0.9) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(124, 238, 255, 0.8) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255, 143, 200, 0.75) 0 1px, transparent 1.5px);
+      background-size: 113px 127px, 181px 167px, 149px 139px;
+      background-position: 0 0, 53px 71px, 97px 29px;
       animation: starDrift 70s linear infinite;
     }
 
@@ -249,20 +274,20 @@
     }
 
     footer {
-      border-color: rgba(215, 188, 123, 0.16) !important;
-      background-color: rgba(5, 7, 13, 0.42) !important;
+      border-color: rgba(196, 162, 255, 0.25) !important;
+      background-color: rgba(5, 7, 13, 0.5) !important;
     }
 
     .brand-mark {
       color: var(--gold);
       font-size: 0.9rem;
       font-weight: 700;
-      text-shadow: 0 0 22px rgba(215, 188, 123, 0.2);
+      text-shadow: 0 0 22px rgba(255, 143, 200, 0.34);
     }
 
     ::selection {
       color: #0b0d16;
-      background: var(--gold);
+      background: var(--cyan);
     }
 
     .view-visible {
@@ -276,8 +301,50 @@
 
     button:focus-visible,
     a:focus-visible {
-      outline: 2px solid var(--cyan);
+      outline: 2px solid var(--pink);
       outline-offset: 4px;
+    }
+
+    .filter-btn:hover:not(.is-active) {
+      border-color: var(--violet);
+      color: var(--text-cream);
+      box-shadow: 0 0 14px rgba(196, 162, 255, 0.18);
+    }
+
+    .filter-btn.is-active {
+      border-color: transparent;
+      background: linear-gradient(110deg, var(--gold), var(--pink), var(--violet), var(--cyan));
+      color: #10131d;
+      box-shadow: 0 0 16px rgba(196, 162, 255, 0.2);
+    }
+
+    .toast-message {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.7rem 1rem;
+      border: 1px solid transparent;
+      border-radius: 9999px;
+      background:
+        linear-gradient(rgba(18, 20, 36, 0.97), rgba(18, 20, 36, 0.97)) padding-box,
+        linear-gradient(115deg, var(--gold), var(--pink), var(--violet), var(--cyan)) border-box;
+      color: var(--text-cream);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.42), 0 0 20px rgba(196, 162, 255, 0.18);
+    }
+
+    .toast-icon {
+      color: var(--lime);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .toast-message[data-status="info"] .toast-icon {
+      color: var(--cyan);
+    }
+
+    .toast-message[data-status="error"] .toast-icon {
+      color: var(--coral);
     }
 
     @keyframes starDrift {
@@ -309,12 +376,13 @@
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-6">
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
-    <div id="toast-msg" class="font-mono-custom text-xs bg-[#eae8e3] text-[#111113] px-4 py-2 rounded-full shadow-lg font-medium border border-zinc-400">
-      Copied to clipboard
+    <div id="toast-msg" class="toast-message font-mono-custom text-xs font-medium" role="status" aria-live="polite">
+      <span id="toast-icon" class="toast-icon" aria-hidden="true">OK</span>
+      <span id="toast-text">Ready</span>
     </div>
   </div>
 
-  <main class="app-frame w-full max-w-md min-h-[82vh] flex flex-col justify-between overflow-hidden relative">
+  <main class="app-frame w-full max-w-[25rem] min-h-[78vh] flex flex-col justify-between overflow-hidden relative">
     <header class="flex items-center justify-between px-6 py-5 border-b border-zinc-800/90">
       <button onclick="switchRoute('me')" class="brand-mark font-display uppercase tracking-[0.2em] transition">
         LAGIER
@@ -358,14 +426,14 @@
           <div class="h-[1px] bg-zinc-800 flex-1"></div>
         </div>
         <div class="space-y-3.5">
-          <button onclick="copyText('justlagier', 'Copied Discord: justlagier')" class="cream-card w-full px-5 py-4 flex items-center justify-between text-left">
+          <button onclick="copyText('justlagier', 'Discord username')" aria-label="Copy Discord username" class="cream-card w-full px-4 py-3.5 flex items-center justify-between text-left">
             <div class="flex items-center gap-5">
               <span class="font-mono-custom text-xs text-zinc-500">01</span>
               <span class="font-semibold text-base tracking-tight">Discord</span>
             </div>
             <span class="font-mono-custom text-xs text-zinc-500">justlagier</span>
           </button>
-          <a href="#spotify" onclick="event.preventDefault(); showToast('Opening Spotify profile...')" class="cream-card w-full px-5 py-4 flex items-center justify-between text-left block">
+          <a href="https://open.spotify.com/user/31c56sxkffavhvbqm5iuhjpejf2u" target="_blank" rel="noopener noreferrer" aria-label="Open Spotify profile in a new tab" onclick="showToast('Opening your Spotify profile in a new tab', 'info')" class="cream-card w-full px-4 py-3.5 flex items-center justify-between text-left block">
             <div class="flex items-center gap-5">
               <span class="font-mono-custom text-xs text-zinc-500">02</span>
               <span class="font-semibold text-base tracking-tight">Spotify</span>
@@ -384,7 +452,7 @@
           Recs<span class="text-zinc-500">.</span>
         </h2>
         <div id="filter-bar" class="flex flex-wrap gap-2 mb-6">
-          <button onclick="filterRecs('ALL')" data-filter="ALL" class="filter-btn font-mono-custom text-[11px] px-3 py-1.5 rounded-full bg-[#eae8e3] text-[#111113] font-bold transition">ALL</button>
+          <button onclick="filterRecs('ALL')" data-filter="ALL" class="filter-btn is-active font-mono-custom text-[11px] px-3 py-1.5 rounded-full bg-[#eae8e3] text-[#111113] font-bold transition">ALL</button>
           <button onclick="filterRecs('PEAK')" data-filter="PEAK" class="filter-btn font-mono-custom text-[11px] px-3 py-1.5 rounded-full border border-zinc-700 text-zinc-300 hover:border-zinc-400 transition">★ PEAK</button>
           <button onclick="filterRecs('FANTASY')" data-filter="FANTASY" class="filter-btn font-mono-custom text-[11px] px-3 py-1.5 rounded-full border border-zinc-700 text-zinc-300 hover:border-zinc-400 transition">FANTASY</button>
           <button onclick="filterRecs('MYSTERY')" data-filter="MYSTERY" class="filter-btn font-mono-custom text-[11px] px-3 py-1.5 rounded-full border border-zinc-700 text-zinc-300 hover:border-zinc-400 transition">MYSTERY</button>
@@ -534,7 +602,7 @@
       currentFilter = category;
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.className = btn.dataset.filter === category
-          ? 'filter-btn font-mono-custom text-[11px] px-3 py-1.5 rounded-full bg-[#eae8e3] text-[#111113] font-bold transition'
+          ? 'filter-btn is-active font-mono-custom text-[11px] px-3 py-1.5 rounded-full bg-[#eae8e3] text-[#111113] font-bold transition'
           : 'filter-btn font-mono-custom text-[11px] px-3 py-1.5 rounded-full border border-zinc-700 text-zinc-300 hover:border-zinc-400 transition';
       });
       renderRecs(category);
@@ -584,16 +652,24 @@
       }
     }
 
-    function copyText(text, message) {
-      navigator.clipboard?.writeText(text).catch(() => {});
-      showToast(message);
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`${label} copied to clipboard`);
+      } catch {
+        showToast(`Couldn't copy ${label.toLowerCase()}. Check browser permissions.`, 'error');
+      }
     }
 
     let toastTimeout;
-    function showToast(msg) {
+    function showToast(msg, status = 'success') {
       const toast = document.getElementById('toast');
       const toastMsg = document.getElementById('toast-msg');
-      toastMsg.textContent = msg;
+      const toastIcon = document.getElementById('toast-icon');
+      const toastText = document.getElementById('toast-text');
+      toastMsg.dataset.status = status;
+      toastIcon.textContent = status === 'error' ? '!' : status === 'info' ? 'OPEN' : 'OK';
+      toastText.textContent = msg;
       toast.classList.remove('opacity-0', 'translate-y-2');
       toast.classList.add('opacity-100', 'translate-y-0');
       clearTimeout(toastTimeout);
