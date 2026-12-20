@@ -30,27 +30,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0a0c18;
-      --cream-card: #fff8f0;
-      --cream-hover: #ffffff;
-      --text-cream: #f8f2ff;
-      --gold: #ffd166;
-      --violet: #c4a2ff;
-      --cyan: #7ceeff;
-      --pink: #ff8fc8;
-      --coral: #ff9a83;
-      --lime: #a7f3a0;
+      --page-bg: #fffaf7;
+      --cream-card: #fffaf0;
+      --cream-hover: #fffdf7;
+      --ink: #59455f;
+      --gold: #f3e5a0;
+      --violet: #bb8bd6;
+      --cyan: #9be2d7;
+      --pink: #f4acc7;
+      --coral: #f4a38d;
+      --lime: #a8d7b6;
     }
 
     body {
       position: relative;
       isolation: isolate;
       background:
-        radial-gradient(ellipse at 12% 18%, rgba(126, 91, 214, 0.28), transparent 36rem),
-        radial-gradient(ellipse at 86% 82%, rgba(42, 184, 203, 0.2), transparent 34rem),
-        radial-gradient(ellipse at 70% 8%, rgba(255, 111, 171, 0.12), transparent 30rem),
-        var(--bg-dark);
-      color: var(--text-cream);
+        radial-gradient(ellipse at 10% 16%, rgba(244, 172, 199, 0.5), transparent 30rem),
+        radial-gradient(ellipse at 88% 78%, rgba(155, 226, 215, 0.48), transparent 32rem),
+        radial-gradient(ellipse at 72% 5%, rgba(243, 229, 160, 0.5), transparent 28rem),
+        radial-gradient(ellipse at 45% 100%, rgba(187, 139, 214, 0.28), transparent 34rem),
+        var(--page-bg);
+      color: var(--ink);
       font-family: 'Manrope', sans-serif;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
@@ -65,21 +66,21 @@
       border: 1px solid transparent;
       border-radius: 28px;
       background:
-        linear-gradient(155deg, rgba(24, 27, 43, 0.96), rgba(11, 13, 22, 0.98) 54%, rgba(15, 23, 33, 0.98)) padding-box,
-        linear-gradient(135deg, var(--gold), var(--pink) 34%, var(--violet) 68%, var(--cyan)) border-box;
-      box-shadow: 0 30px 90px -24px rgba(0, 0, 0, 0.9), 0 0 42px rgba(196, 162, 255, 0.16), 0 0 56px rgba(124, 238, 255, 0.08);
+        linear-gradient(155deg, rgba(255, 255, 237, 0.98), rgba(250, 248, 220, 0.98) 58%, rgba(255, 241, 232, 0.98)) padding-box,
+        linear-gradient(135deg, rgba(244, 172, 199, 0.8), rgba(187, 139, 214, 0.72), rgba(155, 226, 215, 0.72)) border-box;
+      box-shadow: 0 26px 72px -28px rgba(100, 67, 94, 0.3), 0 0 44px rgba(244, 172, 199, 0.16);
     }
 
     .app-frame > header {
-      border-image: linear-gradient(90deg, transparent, var(--gold), var(--pink), var(--violet), var(--cyan), transparent) 1;
+      border-image: none;
     }
 
     .nav-dot {
       width: 10px;
       height: 10px;
       border-radius: 9999px;
-      border: 1.5px solid rgba(255, 209, 102, 0.85);
-      background-color: rgba(255, 209, 102, 0.1);
+      border: 1.5px solid rgba(187, 139, 214, 0.76);
+      background-color: rgba(244, 172, 199, 0.2);
       transition:
         width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
         height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
@@ -107,9 +108,9 @@
       padding: 0 8px;
       border-color: transparent;
       background: linear-gradient(110deg, var(--gold), var(--pink) 48%, var(--violet) 76%, var(--cyan));
-      color: #10131d;
+      color: #59455f;
       transform: scale(1);
-      box-shadow: 0 0 0 2px #11131d, 0 0 0 3px rgba(196, 162, 255, 0.8), 0 0 20px rgba(255, 143, 200, 0.25);
+      box-shadow: 0 0 0 2px rgba(255, 250, 240, 0.9), 0 0 0 3px rgba(187, 139, 214, 0.6), 0 0 18px rgba(244, 172, 199, 0.32);
     }
 
     .dot-label {
@@ -142,9 +143,9 @@
     .cream-card {
       border: 1px solid transparent;
       background:
-        linear-gradient(140deg, var(--cream-card), rgba(239, 239, 255, 0.98)) padding-box,
-        linear-gradient(115deg, var(--gold), var(--pink), var(--violet), var(--cyan)) border-box;
-      color: #141416;
+        linear-gradient(140deg, rgba(255, 252, 240, 0.96), rgba(255, 244, 239, 0.94)) padding-box,
+        linear-gradient(115deg, rgba(243, 229, 160, 0.84), rgba(244, 172, 199, 0.74), rgba(187, 139, 214, 0.72), rgba(155, 226, 215, 0.78)) border-box;
+      color: #59455f;
       border-radius: 18px;
       transition:
         transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -154,14 +155,14 @@
     }
 
     .cream-card .font-mono-custom {
-      color: #55576a;
+      color: #806b7c;
     }
 
     .cream-card:hover {
       background:
-        linear-gradient(140deg, var(--cream-hover), #fff5fb) padding-box,
+        linear-gradient(140deg, var(--cream-hover), #fff4f3) padding-box,
         linear-gradient(115deg, var(--cyan), var(--violet), var(--pink), var(--gold)) border-box;
-      box-shadow: 0 12px 30px -18px rgba(255, 143, 200, 0.72), 0 0 18px rgba(124, 238, 255, 0.12);
+      box-shadow: 0 12px 30px -18px rgba(180, 111, 150, 0.36), 0 0 18px rgba(155, 226, 215, 0.2);
       transform: translate3d(0, -3px, 0);
     }
 
@@ -231,15 +232,15 @@
       content: '';
       position: fixed;
       z-index: -1;
-      inset: -20%;
+      inset: -12%;
       pointer-events: none;
-      opacity: 0.32;
+      opacity: 0.72;
+      filter: blur(1px);
       background-image:
-        radial-gradient(circle, rgba(255, 209, 102, 0.9) 0 1px, transparent 1.5px),
-        radial-gradient(circle, rgba(124, 238, 255, 0.8) 0 1px, transparent 1.5px),
-        radial-gradient(circle, rgba(255, 143, 200, 0.75) 0 1px, transparent 1.5px);
-      background-size: 113px 127px, 181px 167px, 149px 139px;
-      background-position: 0 0, 53px 71px, 97px 29px;
+        radial-gradient(ellipse 34% 27% at 12% 18%, rgba(244, 172, 199, 0.54), transparent 100%),
+        radial-gradient(ellipse 28% 35% at 88% 20%, rgba(155, 226, 215, 0.48), transparent 100%),
+        radial-gradient(ellipse 38% 25% at 76% 88%, rgba(187, 139, 214, 0.38), transparent 100%),
+        radial-gradient(ellipse 31% 29% at 28% 82%, rgba(243, 229, 160, 0.42), transparent 100%);
       animation: starDrift 70s linear infinite;
     }
 
@@ -258,9 +259,10 @@
       pointer-events: none;
       border-radius: inherit;
       background:
-        radial-gradient(ellipse at 50% -20%, rgba(170, 161, 223, 0.18), transparent 55%),
-        linear-gradient(115deg, transparent 35%, rgba(146, 216, 216, 0.035) 50%, transparent 65%);
-      background-size: auto, 240% 100%;
+        radial-gradient(ellipse at 8% 18%, rgba(244, 172, 199, 0.16), transparent 35%),
+        radial-gradient(ellipse at 94% 82%, rgba(155, 226, 215, 0.15), transparent 38%),
+        linear-gradient(165deg, transparent 55%, rgba(255, 255, 255, 0.22));
+      background-size: auto, auto, 240% 100%;
       animation: auroraPass 16s ease-in-out infinite;
     }
 
@@ -270,23 +272,23 @@
     }
 
     header {
-      border-color: rgba(215, 188, 123, 0.16) !important;
+      border-color: rgba(187, 139, 214, 0.3) !important;
     }
 
     footer {
-      border-color: rgba(196, 162, 255, 0.25) !important;
-      background-color: rgba(5, 7, 13, 0.5) !important;
+      border-color: rgba(244, 172, 199, 0.42) !important;
+      background-color: rgba(255, 250, 242, 0.62) !important;
     }
 
     .brand-mark {
-      color: var(--gold);
+      color: #d97791;
       font-size: 0.9rem;
       font-weight: 700;
-      text-shadow: 0 0 22px rgba(255, 143, 200, 0.34);
+      text-shadow: 0 1px 12px rgba(244, 172, 199, 0.36);
     }
 
     ::selection {
-      color: #0b0d16;
+      color: #59455f;
       background: var(--cyan);
     }
 
@@ -301,21 +303,21 @@
 
     button:focus-visible,
     a:focus-visible {
-      outline: 2px solid var(--pink);
+      outline: 2px solid #a56fc0;
       outline-offset: 4px;
     }
 
     .filter-btn:hover:not(.is-active) {
       border-color: var(--violet);
-      color: var(--text-cream);
-      box-shadow: 0 0 14px rgba(196, 162, 255, 0.18);
+      color: var(--ink);
+      box-shadow: 0 0 14px rgba(187, 139, 214, 0.22);
     }
 
     .filter-btn.is-active {
       border-color: transparent;
       background: linear-gradient(110deg, var(--gold), var(--pink), var(--violet), var(--cyan));
-      color: #10131d;
-      box-shadow: 0 0 16px rgba(196, 162, 255, 0.2);
+      color: #59455f;
+      box-shadow: 0 0 16px rgba(187, 139, 214, 0.2);
     }
 
     .toast-message {
@@ -326,10 +328,10 @@
       border: 1px solid transparent;
       border-radius: 9999px;
       background:
-        linear-gradient(rgba(18, 20, 36, 0.97), rgba(18, 20, 36, 0.97)) padding-box,
+        linear-gradient(rgba(255, 252, 241, 0.97), rgba(255, 248, 238, 0.97)) padding-box,
         linear-gradient(115deg, var(--gold), var(--pink), var(--violet), var(--cyan)) border-box;
-      color: var(--text-cream);
-      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.42), 0 0 20px rgba(196, 162, 255, 0.18);
+      color: var(--ink);
+      box-shadow: 0 10px 32px rgba(100, 67, 94, 0.18), 0 0 20px rgba(187, 139, 214, 0.16);
     }
 
     .toast-icon {
@@ -347,14 +349,65 @@
       color: var(--coral);
     }
 
+    .app-frame .text-zinc-400 {
+      color: #806b7c;
+    }
+
+    .app-frame .text-zinc-500 {
+      color: #927d8d;
+    }
+
+    .app-frame .text-zinc-600 {
+      color: #796675;
+    }
+
+    .app-frame .text-zinc-300 {
+      color: #64536a;
+    }
+
+    .app-frame .text-zinc-700 {
+      color: #665467;
+    }
+
+    .app-frame [class~="text-[#eae8e3]"],
+    .app-frame [class~="text-[#111113]"] {
+      color: #59455f;
+    }
+
+    .app-frame [class~="hover:text-[#eae8e3]"]:hover {
+      color: #59455f;
+    }
+
+    .app-frame [class~="bg-[#eae8e3]"] {
+      background-color: #f5d6e2;
+    }
+
+    .app-frame [class~="bg-[#111113]"] {
+      background-color: #efc3d4;
+    }
+
+    .app-frame [class*="bg-zinc-800"] {
+      background-color: rgba(187, 139, 214, 0.16);
+    }
+
+    .app-frame [class*="bg-zinc-300"] {
+      background-color: rgba(187, 139, 214, 0.2);
+    }
+
+    #host-list article:not(.cream-card) {
+      border-color: rgba(187, 139, 214, 0.24);
+      background: rgba(255, 255, 255, 0.42);
+      opacity: 0.82;
+    }
+
     @keyframes starDrift {
       from { transform: translate3d(0, 0, 0); }
       to { transform: translate3d(3%, -2%, 0); }
     }
 
     @keyframes auroraPass {
-      0%, 100% { background-position: center, 130% 0; }
-      50% { background-position: center, -30% 0; }
+      0%, 100% { background-position: 0 0, 0 0, 130% 0; }
+      50% { background-position: 0 0, 0 0, -30% 0; }
     }
 
     @keyframes panelArrival {
